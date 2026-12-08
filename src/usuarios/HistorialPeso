@@ -3,7 +3,9 @@ package usuarios;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HistorialPeso { private List<RegistroPeso> registros;
+public class HistorialPeso { 
+
+    private List<RegistroPeso> registros;
 
     public HistorialPeso() {
         registros = new ArrayList<>();
@@ -11,7 +13,9 @@ public class HistorialPeso { private List<RegistroPeso> registros;
 
     public void agregarRegistro(RegistroPeso registro) {
         registros.add(registro);
-    }  public List<RegistroPeso> obtenerRegistros() {
+    } 
+
+    public List<RegistroPeso> obtenerRegistros() {
         return registros;
     }
 
