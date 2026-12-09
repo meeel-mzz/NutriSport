@@ -1,0 +1,10 @@
+# Archivos compilados de Java
+out/
+*.class
+
+# Configuracion del IDE
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
