@@ -48,25 +48,37 @@ public class ArchivoBitacora {
         }
     }
 
-    public List<RegistroBitacora> leerTodos() throws IOException {
-        List<RegistroBitacora> registros = new ArrayList<>();
+   public List<RegistroBitacora> leerTodos() throws IOException {
+    List<RegistroBitacora> registros = new ArrayList<>();
 
-        if (!Files.exists(rutaArchivo)) {
-            return registros;
-        }
+    if (!Files.exists(rutaArchivo)) {
+        return registros;
+    }
 
-        try (BufferedReader lector = Files.newBufferedReader(rutaArchivo)) {
-            String linea;
+    try (BufferedReader lector = Files.newBufferedReader(rutaArchivo)) {
+        String linea;
+        int numeroLinea = 0;
 
-            while ((linea = lector.readLine()) != null) {
-                if (!linea.trim().isEmpty()) {
+        while ((linea = lector.readLine()) != null) {
+            numeroLinea++;
+
+            if (!linea.trim().isEmpty()) {
+                try {
                     registros.add(convertirARegistro(linea));
+
+                } catch (IllegalArgumentException
+                        | java.time.format.DateTimeParseException e) {
+
+                    System.err.println(
+                            "Advertencia: registro inválido en la línea "
+                            + numeroLinea + ". Se omitirá.");
                 }
             }
         }
-
-        return registros;
     }
+
+    return registros;
+}
 
     private String convertirATexto(RegistroBitacora registro) {
         String descripcion = registro.getDescripcion()
@@ -91,7 +103,7 @@ public class ArchivoBitacora {
 
         if (datos.length != 10) {
             throw new IllegalArgumentException(
-                    "El formato del registro en el archivo no es válido");
+                    "El formato del registro en el archivo no es valido");
         }
 
         return new RegistroBitacora(

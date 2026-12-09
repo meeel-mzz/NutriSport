@@ -131,21 +131,21 @@ public class BitacoraService {
         return new ArrayList<>(registros);
     }
 
-    public ResumenDiario generarResumenDiario(
+  public ResumenDiario generarResumenDiario(
         int idUsuario, LocalDate fecha) {
 
     List<RegistroBitacora> registros =
-            obtenerRegistrosUsuario(idUsuario);
+            obtenerRegistrosPorFecha(idUsuario, fecha);
 
     return new ResumenDiario(idUsuario, fecha, registros);
-     }
+}
 
-    public ResumenSemanal generarResumenSemanal(
+  public ResumenSemanal generarResumenSemanal(
         int idUsuario, LocalDate inicioSemana) {
 
     List<RegistroBitacora> registros =
             obtenerRegistrosUsuario(idUsuario);
 
     return new ResumenSemanal(idUsuario, inicioSemana, registros);
-    } 
+}
 }

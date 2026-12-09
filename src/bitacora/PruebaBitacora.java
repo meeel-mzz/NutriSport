@@ -1,4 +1,5 @@
 
+
 package bitacora;
 
 import bitacora.model.RegistroBitacora;
@@ -16,7 +17,8 @@ import entrenamiento.model.EntrenamientoRealizado;
 
 public class PruebaBitacora {
 
-    public static void main(String[] args) throws EntrenamientoException {
+    public static void main(String[] args)
+            throws EntrenamientoException {
 
         PerfilFisico perfil = new PerfilFisico(
                 20, 1.70, "MODERADO", "MANTENER PESO");
@@ -25,6 +27,13 @@ public class PruebaBitacora {
                 1, "Usuario Prueba",
                 "prueba@nutrisport.com", perfil);
 
+        PerfilFisico perfil2 = new PerfilFisico(
+                22, 1.65, "BAJO", "MANTENER PESO");
+
+        Usuario usuario2 = new Usuario(
+                2, "Segundo Usuario",
+                "prueba2@nutrisport.com", perfil2);
+
         RegistroComida comida = new RegistroComida();
 
         Alimento alimento = new Alimento(
@@ -32,19 +41,21 @@ public class PruebaBitacora {
 
         comida.agregarAlimento(alimento, 100);
 
-         Ejercicio sentadilla = new Ejercicio(
-         1, "Sentadilla", "Piernas");
+        Ejercicio sentadilla = new Ejercicio(
+                1, "Sentadilla", "Piernas");
 
-         Rutina rutina = new Rutina(1, "Rutina de piernas");
-         rutina.agregarEjercicio(sentadilla);
+        Rutina rutina = new Rutina(
+                1, "Rutina de piernas");
 
-         EntrenamientoRealizado entrenamiento =
-         new EntrenamientoRealizado(
-                1, usuario, rutina, LocalDate.now());
+        rutina.agregarEjercicio(sentadilla);
 
-         entrenamiento.agregarSerie(sentadilla, 10, 40);
-         entrenamiento.agregarSerie(sentadilla, 10, 40);
-         entrenamiento.agregarSerie(sentadilla, 10, 40);
+        EntrenamientoRealizado entrenamiento =
+                new EntrenamientoRealizado(
+                        1, usuario, rutina, LocalDate.now());
+
+        entrenamiento.agregarSerie(sentadilla, 10, 40);
+        entrenamiento.agregarSerie(sentadilla, 10, 40);
+        entrenamiento.agregarSerie(sentadilla, 10, 40);
 
         BitacoraService servicio = new BitacoraService();
 
@@ -55,41 +66,78 @@ public class PruebaBitacora {
                 "Desayuno de prueba");
 
         servicio.registrarEntrenamiento(
-         entrenamiento,
-         "Rutina de piernas");
+                entrenamiento,
+                "Rutina de piernas");
 
-try {
-    servicio.registrarEntrenamiento(
-            null, "Entrenamiento invalido");
+        servicio.registrarAlimentacion(
+                usuario2,
+                LocalDate.now(),
+                comida,
+                "Comida del segundo usuario");
 
-} catch (IllegalArgumentException e) {
-    System.out.println(
-            "Error controlado: " + e.getMessage());
-}
+        try {
+            servicio.registrarEntrenamiento(
+                    null, "Entrenamiento invalido");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Error controlado: " + e.getMessage());
+        }
 
         System.out.println("Registro guardado.");
 
-        BitacoraService nuevoServicio = new BitacoraService();
+        BitacoraService nuevoServicio =
+                new BitacoraService();
 
         List<RegistroBitacora> registros =
                 nuevoServicio.obtenerRegistrosUsuario(1);
 
-        System.out.println("Registros recuperados: "
-                + registros.size());
+        System.out.println("\nREGISTROS DEL PRIMER USUARIO");
+        System.out.println(
+                "Registros recuperados: " + registros.size());
 
         for (RegistroBitacora registro : registros) {
             System.out.println(
-                    registro.getIdRegistro() + " - "
-                    + registro.getDescripcion() + " - "
-                    + registro.getCalorias() + " kcal");
+        "ID registro: " + registro.getIdRegistro()
+        + " | ID usuario: " + registro.getIdUsuario()
+        + " | " + registro.getDescripcion()
+        + " | " + registro.getCalorias() + " kcal");
         }
 
-             System.out.println("\n" +
-             nuevoServicio.generarResumenDiario(
-                1, LocalDate.now()).mostrarResumen());
+        List<RegistroBitacora> registrosUsuario2 =
+                nuevoServicio.obtenerRegistrosUsuario(2);
 
-             System.out.println("\n" +
-             nuevoServicio.generarResumenSemanal(
-                1, LocalDate.now().minusDays(6)).mostrarResumen());
+        System.out.println("\nREGISTROS DEL SEGUNDO USUARIO");
+        System.out.println(
+                "Registros recuperados: "
+                + registrosUsuario2.size());
+
+       for (RegistroBitacora registro : registrosUsuario2) {
+         System.out.println(
+            "ID registro: " + registro.getIdRegistro()
+            + " | ID usuario: " + registro.getIdUsuario()
+            + " | " + registro.getDescripcion()
+            + " | " + registro.getCalorias() + " kcal");
+}
+
+         System.out.println("\nRESUMEN DE DIA SIN ACTIVIDADES");
+
+        System.out.println(
+        nuevoServicio.generarResumenDiario(
+                2, LocalDate.now().minusDays(10))
+                .mostrarResumen());
+
+        System.out.println("\n"
+                + nuevoServicio.generarResumenDiario(
+                        1, LocalDate.now()).mostrarResumen());
+
+        System.out.println("\n"
+                + nuevoServicio.generarResumenSemanal(
+                        1, LocalDate.now().minusDays(6))
+                        .mostrarResumen());
+
+        System.out.println("\n"
+                + nuevoServicio.generarResumenDiario(
+                        2, LocalDate.now()).mostrarResumen());
     }
 }
