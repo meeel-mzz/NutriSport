@@ -6,6 +6,8 @@ import bitacora.repository.ArchivoBitacora;
 import entrenamiento.model.EntrenamientoRealizado;
 import nutricion.RegistroComida;
 import usuarios.Usuario;
+import bitacora.model.ResumenDiario;
+import bitacora.model.ResumenSemanal;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -128,4 +130,22 @@ public class BitacoraService {
     public List<RegistroBitacora> obtenerTodosLosRegistros() {
         return new ArrayList<>(registros);
     }
+
+    public ResumenDiario generarResumenDiario(
+        int idUsuario, LocalDate fecha) {
+
+    List<RegistroBitacora> registros =
+            obtenerRegistrosUsuario(idUsuario);
+
+    return new ResumenDiario(idUsuario, fecha, registros);
+     }
+
+    public ResumenSemanal generarResumenSemanal(
+        int idUsuario, LocalDate inicioSemana) {
+
+    List<RegistroBitacora> registros =
+            obtenerRegistrosUsuario(idUsuario);
+
+    return new ResumenSemanal(idUsuario, inicioSemana, registros);
+    } 
 }
