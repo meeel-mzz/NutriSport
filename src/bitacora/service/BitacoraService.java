@@ -43,10 +43,12 @@ public class BitacoraService {
             LocalDate fecha, RegistroComida comida,
             String descripcion) {
 
-        if (usuario == null || comida == null) {
-            throw new IllegalArgumentException(
-                    "El usuario y la comida son obligatorios");
-        }
+        if (usuario == null || comida == null
+        || fecha == null
+        || descripcion == null || descripcion.trim().isEmpty()) {
+    throw new IllegalArgumentException(
+            "El usuario, la comida, la fecha y la descripcion son obligatorios");
+}
 
         RegistroBitacora registro = new RegistroBitacora(
                 siguienteId,
@@ -64,27 +66,33 @@ public class BitacoraService {
         guardarRegistro(registro);
     }
 
-    public void registrarEntrenamiento(
-            EntrenamientoRealizado entrenamiento,
-            String descripcion) {
+   public void registrarEntrenamiento(
+        EntrenamientoRealizado entrenamiento,
+        String descripcion) {
 
-        if (entrenamiento == null) {
-            throw new IllegalArgumentException(
-                    "El entrenamiento es obligatorio");
-        }
-
-        RegistroBitacora registro = new RegistroBitacora(
-                siguienteId,
-                entrenamiento.getUsuario().getId(),
-                entrenamiento.getFecha(),
-                RegistroBitacora.ENTRENAMIENTO,
-                descripcion,
-                0, 0, 0, 0,
-                entrenamiento.calcularVolumenTotal()
-        );
-
-        guardarRegistro(registro);
+    if (entrenamiento == null
+            || entrenamiento.getUsuario() == null) {
+        throw new IllegalArgumentException(
+                "El entrenamiento y su usuario son obligatorios");
     }
+
+    if (descripcion == null || descripcion.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+                "La descripcion del entrenamiento es obligatoria");
+    }
+
+    RegistroBitacora registro = new RegistroBitacora(
+            siguienteId,
+            entrenamiento.getUsuario().getId(),
+            entrenamiento.getFecha(),
+            RegistroBitacora.ENTRENAMIENTO,
+            descripcion,
+            0, 0, 0, 0,
+            entrenamiento.calcularVolumenTotal()
+    );
+
+    guardarRegistro(registro);
+}
 
     private void guardarRegistro(RegistroBitacora registro) {
         try {

@@ -84,6 +84,15 @@ public class PruebaBitacora {
                     "Error controlado: " + e.getMessage());
         }
 
+        try {
+           servicio.registrarEntrenamiento(
+            entrenamiento, "   ");
+
+          } catch (IllegalArgumentException e) {
+           System.out.println(
+            "Error controlado: " + e.getMessage());
+           }
+
         System.out.println("Registro guardado.");
 
         BitacoraService nuevoServicio =
