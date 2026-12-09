@@ -8,12 +8,13 @@ import nutricion.Alimento;
 import nutricion.RegistroComida;
 import usuarios.PerfilFisico;
 import usuarios.Usuario;
-import java.time.LocalDate;
-import java.util.List;
 import entrenamiento.exception.EntrenamientoException;
 import entrenamiento.model.Ejercicio;
 import entrenamiento.model.Rutina;
 import entrenamiento.model.EntrenamientoRealizado;
+
+import java.time.LocalDate;
+import java.util.List;
 
 public class PruebaBitacora {
 
@@ -57,19 +58,22 @@ public class PruebaBitacora {
         entrenamiento.agregarSerie(sentadilla, 10, 40);
         entrenamiento.agregarSerie(sentadilla, 10, 40);
 
-        BitacoraService servicio = new BitacoraService();
+        BitacoraService servicio =
+                new BitacoraService("datos/bitacora_prueba.txt");
 
-     try {
-    servicio.obtenerRegistrosUsuario(0);
-       } catch (IllegalArgumentException e) {
-    System.out.println("Error controlado: " + e.getMessage());
-      }
+        try {
+            servicio.obtenerRegistrosUsuario(0);
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Error controlado: " + e.getMessage());
+        }
 
-      try {
-    servicio.obtenerRegistrosPorFecha(1, null);
-      } catch (IllegalArgumentException e) {
-    System.out.println("Error controlado: " + e.getMessage());
-     }
+        try {
+            servicio.obtenerRegistrosPorFecha(1, null);
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Error controlado: " + e.getMessage());
+        }
 
         servicio.registrarAlimentacion(
                 usuario,
@@ -97,18 +101,18 @@ public class PruebaBitacora {
         }
 
         try {
-           servicio.registrarEntrenamiento(
-            entrenamiento, "   ");
+            servicio.registrarEntrenamiento(
+                    entrenamiento, "   ");
 
-          } catch (IllegalArgumentException e) {
-           System.out.println(
-            "Error controlado: " + e.getMessage());
-           }
+        } catch (IllegalArgumentException e) {
+            System.out.println(
+                    "Error controlado: " + e.getMessage());
+        }
 
-        System.out.println("Registro guardado.");
+        System.out.println("\nREGISTROS GUARDADOS.");
 
         BitacoraService nuevoServicio =
-                new BitacoraService();
+                new BitacoraService("datos/bitacora_prueba.txt");
 
         List<RegistroBitacora> registros =
                 nuevoServicio.obtenerRegistrosUsuario(1);
@@ -119,10 +123,10 @@ public class PruebaBitacora {
 
         for (RegistroBitacora registro : registros) {
             System.out.println(
-        "ID registro: " + registro.getIdRegistro()
-        + " | ID usuario: " + registro.getIdUsuario()
-        + " | " + registro.getDescripcion()
-        + " | " + registro.getCalorias() + " kcal");
+                    "ID registro: " + registro.getIdRegistro()
+                    + " | ID usuario: " + registro.getIdUsuario()
+                    + " | " + registro.getDescripcion()
+                    + " | " + registro.getCalorias() + " kcal");
         }
 
         List<RegistroBitacora> registrosUsuario2 =
@@ -133,20 +137,20 @@ public class PruebaBitacora {
                 "Registros recuperados: "
                 + registrosUsuario2.size());
 
-       for (RegistroBitacora registro : registrosUsuario2) {
-         System.out.println(
-            "ID registro: " + registro.getIdRegistro()
-            + " | ID usuario: " + registro.getIdUsuario()
-            + " | " + registro.getDescripcion()
-            + " | " + registro.getCalorias() + " kcal");
-}
+        for (RegistroBitacora registro : registrosUsuario2) {
+            System.out.println(
+                    "ID registro: " + registro.getIdRegistro()
+                    + " | ID usuario: " + registro.getIdUsuario()
+                    + " | " + registro.getDescripcion()
+                    + " | " + registro.getCalorias() + " kcal");
+        }
 
-         System.out.println("\nRESUMEN DE DIA SIN ACTIVIDADES");
+        System.out.println("\nRESUMEN DE DIA SIN ACTIVIDADES");
 
         System.out.println(
-        nuevoServicio.generarResumenDiario(
-                2, LocalDate.now().minusDays(10))
-                .mostrarResumen());
+                nuevoServicio.generarResumenDiario(
+                        2, LocalDate.now().minusDays(10))
+                        .mostrarResumen());
 
         System.out.println("\n"
                 + nuevoServicio.generarResumenDiario(
@@ -157,7 +161,7 @@ public class PruebaBitacora {
                         1, LocalDate.now().minusDays(6))
                         .mostrarResumen());
 
-        System.out.println("\n"
+         System.out.println("\n"
                 + nuevoServicio.generarResumenDiario(
                         2, LocalDate.now()).mostrarResumen());
     }

@@ -2,12 +2,12 @@
 package bitacora.service;
 
 import bitacora.model.RegistroBitacora;
+import bitacora.model.ResumenDiario;
+import bitacora.model.ResumenSemanal;
 import bitacora.repository.ArchivoBitacora;
 import entrenamiento.model.EntrenamientoRealizado;
 import nutricion.RegistroComida;
 import usuarios.Usuario;
-import bitacora.model.ResumenDiario;
-import bitacora.model.ResumenSemanal;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -16,12 +16,16 @@ import java.util.List;
 
 public class BitacoraService {
 
-    private List<RegistroBitacora> registros;
+    private final List<RegistroBitacora> registros;
     private int siguienteId;
-    private ArchivoBitacora archivo;
+    private final ArchivoBitacora archivo;
 
     public BitacoraService() {
-        archivo = new ArchivoBitacora("datos/bitacora.txt");
+        this("datos/bitacora.txt");
+    }
+
+    public BitacoraService(String nombreArchivo) {
+        archivo = new ArchivoBitacora(nombreArchivo);
         siguienteId = 1;
 
         try {
@@ -39,16 +43,19 @@ public class BitacoraService {
         }
     }
 
-    public void registrarAlimentacion(Usuario usuario,
-            LocalDate fecha, RegistroComida comida,
+    public void registrarAlimentacion(
+            Usuario usuario,
+            LocalDate fecha,
+            RegistroComida comida,
             String descripcion) {
 
         if (usuario == null || comida == null
-        || fecha == null
-        || descripcion == null || descripcion.trim().isEmpty()) {
-    throw new IllegalArgumentException(
-            "El usuario, la comida, la fecha y la descripcion son obligatorios");
-}
+                || fecha == null
+                || descripcion == null
+                || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "El usuario, la comida, la fecha y la descripcion son obligatorios");
+        }
 
         RegistroBitacora registro = new RegistroBitacora(
                 siguienteId,
@@ -66,33 +73,33 @@ public class BitacoraService {
         guardarRegistro(registro);
     }
 
-   public void registrarEntrenamiento(
-        EntrenamientoRealizado entrenamiento,
-        String descripcion) {
+    public void registrarEntrenamiento(
+            EntrenamientoRealizado entrenamiento,
+            String descripcion) {
 
-    if (entrenamiento == null
-            || entrenamiento.getUsuario() == null) {
-        throw new IllegalArgumentException(
-                "El entrenamiento y su usuario son obligatorios");
+        if (entrenamiento == null
+                || entrenamiento.getUsuario() == null) {
+            throw new IllegalArgumentException(
+                    "El entrenamiento y su usuario son obligatorios");
+        }
+
+        if (descripcion == null || descripcion.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "La descripcion del entrenamiento es obligatoria");
+        }
+
+        RegistroBitacora registro = new RegistroBitacora(
+                siguienteId,
+                entrenamiento.getUsuario().getId(),
+                entrenamiento.getFecha(),
+                RegistroBitacora.ENTRENAMIENTO,
+                descripcion,
+                0, 0, 0, 0,
+                entrenamiento.calcularVolumenTotal()
+        );
+
+        guardarRegistro(registro);
     }
-
-    if (descripcion == null || descripcion.trim().isEmpty()) {
-        throw new IllegalArgumentException(
-                "La descripcion del entrenamiento es obligatoria");
-    }
-
-    RegistroBitacora registro = new RegistroBitacora(
-            siguienteId,
-            entrenamiento.getUsuario().getId(),
-            entrenamiento.getFecha(),
-            RegistroBitacora.ENTRENAMIENTO,
-            descripcion,
-            0, 0, 0, 0,
-            entrenamiento.calcularVolumenTotal()
-    );
-
-    guardarRegistro(registro);
-}
 
     private void guardarRegistro(RegistroBitacora registro) {
         try {
@@ -107,63 +114,63 @@ public class BitacoraService {
     }
 
     public List<RegistroBitacora> obtenerRegistrosUsuario(
-        int idUsuario) {
+            int idUsuario) {
 
-    if (idUsuario <= 0) {
-        throw new IllegalArgumentException(
-                "El id del usuario debe ser mayor a cero");
-    }
-
-    List<RegistroBitacora> resultado = new ArrayList<>();
-
-    for (RegistroBitacora registro : registros) {
-        if (registro.getIdUsuario() == idUsuario) {
-            resultado.add(registro);
+        if (idUsuario <= 0) {
+            throw new IllegalArgumentException(
+                    "El id del usuario debe ser mayor a cero");
         }
-    }
 
-    return resultado;
-}
+        List<RegistroBitacora> resultado = new ArrayList<>();
 
-  public List<RegistroBitacora> obtenerRegistrosPorFecha(
-        int idUsuario, LocalDate fecha) {
-
-    if (idUsuario <= 0 || fecha == null) {
-        throw new IllegalArgumentException(
-                "El id del usuario y la fecha son obligatorios");
-    }
-
-    List<RegistroBitacora> resultado = new ArrayList<>();
-
-    for (RegistroBitacora registro : registros) {
-        if (registro.getIdUsuario() == idUsuario
-                && registro.getFecha().equals(fecha)) {
-            resultado.add(registro);
+        for (RegistroBitacora registro : registros) {
+            if (registro.getIdUsuario() == idUsuario) {
+                resultado.add(registro);
+            }
         }
+
+        return resultado;
     }
 
-    return resultado;
-}
+    public List<RegistroBitacora> obtenerRegistrosPorFecha(
+            int idUsuario, LocalDate fecha) {
+
+        if (idUsuario <= 0 || fecha == null) {
+            throw new IllegalArgumentException(
+                    "El id del usuario y la fecha son obligatorios");
+        }
+
+        List<RegistroBitacora> resultado = new ArrayList<>();
+
+        for (RegistroBitacora registro : registros) {
+            if (registro.getIdUsuario() == idUsuario
+                    && registro.getFecha().equals(fecha)) {
+                resultado.add(registro);
+            }
+        }
+
+        return resultado;
+    }
 
     public List<RegistroBitacora> obtenerTodosLosRegistros() {
         return new ArrayList<>(registros);
     }
 
-  public ResumenDiario generarResumenDiario(
-        int idUsuario, LocalDate fecha) {
+    public ResumenDiario generarResumenDiario(
+            int idUsuario, LocalDate fecha) {
 
-    List<RegistroBitacora> registros =
-            obtenerRegistrosPorFecha(idUsuario, fecha);
+        List<RegistroBitacora> registros =
+                obtenerRegistrosPorFecha(idUsuario, fecha);
 
-    return new ResumenDiario(idUsuario, fecha, registros);
-}
+        return new ResumenDiario(idUsuario, fecha, registros);
+    }
 
-  public ResumenSemanal generarResumenSemanal(
-        int idUsuario, LocalDate inicioSemana) {
+    public ResumenSemanal generarResumenSemanal(
+            int idUsuario, LocalDate inicioSemana) {
 
-    List<RegistroBitacora> registros =
-            obtenerRegistrosUsuario(idUsuario);
+        List<RegistroBitacora> registros =
+                obtenerRegistrosUsuario(idUsuario);
 
-    return new ResumenSemanal(idUsuario, inicioSemana, registros);
-}
+        return new ResumenSemanal(idUsuario, inicioSemana, registros);
+    }
 }

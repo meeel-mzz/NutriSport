@@ -5,9 +5,9 @@ import java.util.List;
 
 public class ResumenSemanal {
 
-    private int idUsuario;
-    private LocalDate inicioSemana;
-    private LocalDate finSemana;
+    private final int idUsuario;
+    private final LocalDate inicioSemana;
+    private final LocalDate finSemana;
     private double calorias;
     private double proteinas;
     private double carbohidratos;
@@ -89,18 +89,17 @@ public class ResumenSemanal {
         return numeroActividades;
     }
 
-    
-public String mostrarResumen() {
-    return "RESUMEN SEMANAL\n"
-            + "Usuario: " + idUsuario + "\n"
-            + "Periodo: " + inicioSemana + " al " + finSemana + "\n"
-            + "Calorias: " + String.format("%.2f", calorias) + " kcal\n"
-            + "Proteinas: " + String.format("%.2f", proteinas) + " g\n"
-            + "Carbohidratos: " + String.format("%.2f", carbohidratos) + " g\n"
-            + "Grasas: " + String.format("%.2f", grasas) + " g\n"
-            + "Volumen de entrenamiento: "
-            + String.format("%.2f", volumenEntrenamiento) + "\n"
-            + "Numero de actividades: " + numeroActividades;
-}
+    public String mostrarResumen() {
+        return "RESUMEN SEMANAL\n"
+                + "Usuario: " + idUsuario + "\n"
+                + "Periodo: " + inicioSemana + " al " + finSemana + "\n"
+                + "Calorias: " + String.format("%.2f", calorias) + " kcal\n"
+                + "Proteinas: " + String.format("%.2f", proteinas) + " g\n"
+                + "Carbohidratos: " + String.format("%.2f", carbohidratos) + " g\n"
+                + "Grasas: " + String.format("%.2f", grasas) + " g\n"
+                + "Volumen de entrenamiento: "
+                + String.format("%.2f", volumenEntrenamiento) + "\n"
+                + "Numero de actividades: " + numeroActividades;
+    }
 
 }
