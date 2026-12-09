@@ -15,8 +15,8 @@ import java.util.List;
 
 public class ArchivoBitacora {
 
-    private Path rutaArchivo;
-
+     private final Path rutaArchivo;
+     
     public ArchivoBitacora(String nombreArchivo) {
         if (nombreArchivo == null || nombreArchivo.trim().isEmpty()) {
             throw new IllegalArgumentException(

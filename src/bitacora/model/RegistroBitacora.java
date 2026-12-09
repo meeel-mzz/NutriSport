@@ -8,16 +8,16 @@ public class RegistroBitacora {
     public static final String ALIMENTACION = "ALIMENTACION";
     public static final String ENTRENAMIENTO = "ENTRENAMIENTO";
 
-    private int idUsuario;
-    private LocalDate fecha;
-    private String tipo;
-    private String descripcion;
-    private double calorias;
-    private double proteinas;
-    private double carbohidratos;
-    private double grasas;
-    private double volumenEntrenamiento;
-    private int idRegistro;
+private final int idUsuario;
+private final LocalDate fecha;
+private final String tipo;
+private final String descripcion;
+private final double calorias;
+private final double proteinas;
+private final double carbohidratos;
+private final double grasas;
+private final double volumenEntrenamiento;
+private final int idRegistro;
 
     public RegistroBitacora(int idRegistro, int idUsuario, LocalDate fecha,
             String tipo, String descripcion, double calorias,
@@ -65,12 +65,13 @@ public class RegistroBitacora {
     }
 
     private void validarCantidad(double valor, String campo) {
-        if (Double.isNaN(valor) || Double.isInfinite(valor)
-                || valor < 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad de " + campo + " no puede ser negativa");
-        }
+    if (Double.isNaN(valor) || Double.isInfinite(valor)
+            || valor < 0) {
+        throw new IllegalArgumentException(
+                "La cantidad de " + campo
+                + " debe ser un numero finito y no negativo");
     }
+}
 
     public int getIdRegistro() {
         return idRegistro;
