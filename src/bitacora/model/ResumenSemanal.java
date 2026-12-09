@@ -89,16 +89,18 @@ public class ResumenSemanal {
         return numeroActividades;
     }
 
-    public String mostrarResumen() {
-        return "RESUMEN SEMANAL\n"
-                + "Usuario: " + idUsuario + "\n"
-                + "Periodo: " + inicioSemana + " al " + finSemana + "\n"
-                + "Calorias: " + calorias + " kcal\n"
-                + "Proteinas: " + proteinas + " g\n"
-                + "Carbohidratos: " + carbohidratos + " g\n"
-                + "Grasas: " + grasas + " g\n"
-                + "Volumen de entrenamiento: "
-                + volumenEntrenamiento + "\n"
-                + "Numero de actividades: " + numeroActividades;
-    }
+    
+public String mostrarResumen() {
+    return "RESUMEN SEMANAL\n"
+            + "Usuario: " + idUsuario + "\n"
+            + "Periodo: " + inicioSemana + " al " + finSemana + "\n"
+            + "Calorias: " + String.format("%.2f", calorias) + " kcal\n"
+            + "Proteinas: " + String.format("%.2f", proteinas) + " g\n"
+            + "Carbohidratos: " + String.format("%.2f", carbohidratos) + " g\n"
+            + "Grasas: " + String.format("%.2f", grasas) + " g\n"
+            + "Volumen de entrenamiento: "
+            + String.format("%.2f", volumenEntrenamiento) + "\n"
+            + "Numero de actividades: " + numeroActividades;
+}
+
 }

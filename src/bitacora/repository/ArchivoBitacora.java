@@ -48,7 +48,8 @@ public class ArchivoBitacora {
         }
     }
 
-   public List<RegistroBitacora> leerTodos() throws IOException {
+  
+public List<RegistroBitacora> leerTodos() throws IOException {
     List<RegistroBitacora> registros = new ArrayList<>();
 
     if (!Files.exists(rutaArchivo)) {
@@ -70,8 +71,8 @@ public class ArchivoBitacora {
                         | java.time.format.DateTimeParseException e) {
 
                     System.err.println(
-                            "Advertencia: registro inválido en la línea "
-                            + numeroLinea + ". Se omitirá.");
+                            "Advertencia: registro invalido en la linea "
+                            + numeroLinea + ". Se omitira.");
                 }
             }
         }
