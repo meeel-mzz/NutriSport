@@ -107,33 +107,43 @@ public class BitacoraService {
     }
 
     public List<RegistroBitacora> obtenerRegistrosUsuario(
-            int idUsuario) {
+        int idUsuario) {
 
-        List<RegistroBitacora> resultado = new ArrayList<>();
-
-        for (RegistroBitacora registro : registros) {
-            if (registro.getIdUsuario() == idUsuario) {
-                resultado.add(registro);
-            }
-        }
-
-        return resultado;
+    if (idUsuario <= 0) {
+        throw new IllegalArgumentException(
+                "El id del usuario debe ser mayor a cero");
     }
 
-    public List<RegistroBitacora> obtenerRegistrosPorFecha(
-            int idUsuario, LocalDate fecha) {
+    List<RegistroBitacora> resultado = new ArrayList<>();
 
-        List<RegistroBitacora> resultado = new ArrayList<>();
-
-        for (RegistroBitacora registro : registros) {
-            if (registro.getIdUsuario() == idUsuario
-                    && registro.getFecha().equals(fecha)) {
-                resultado.add(registro);
-            }
+    for (RegistroBitacora registro : registros) {
+        if (registro.getIdUsuario() == idUsuario) {
+            resultado.add(registro);
         }
-
-        return resultado;
     }
+
+    return resultado;
+}
+
+  public List<RegistroBitacora> obtenerRegistrosPorFecha(
+        int idUsuario, LocalDate fecha) {
+
+    if (idUsuario <= 0 || fecha == null) {
+        throw new IllegalArgumentException(
+                "El id del usuario y la fecha son obligatorios");
+    }
+
+    List<RegistroBitacora> resultado = new ArrayList<>();
+
+    for (RegistroBitacora registro : registros) {
+        if (registro.getIdUsuario() == idUsuario
+                && registro.getFecha().equals(fecha)) {
+            resultado.add(registro);
+        }
+    }
+
+    return resultado;
+}
 
     public List<RegistroBitacora> obtenerTodosLosRegistros() {
         return new ArrayList<>(registros);
