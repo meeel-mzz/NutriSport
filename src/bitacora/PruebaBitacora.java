@@ -53,5 +53,13 @@ public class PruebaBitacora {
                     + registro.getDescripcion() + " - "
                     + registro.getCalorias() + " kcal");
         }
+
+             System.out.println("\n" +
+             nuevoServicio.generarResumenDiario(
+                1, LocalDate.now()).mostrarResumen());
+
+             System.out.println("\n" +
+             nuevoServicio.generarResumenSemanal(
+                1, LocalDate.now().minusDays(6)).mostrarResumen());
     }
 }
