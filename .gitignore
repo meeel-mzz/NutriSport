@@ -8,3 +8,5 @@ out/
 
 # Archivos temporales
 *.log
+# Datos generados por la aplicacion
+datos/bitacora.txt

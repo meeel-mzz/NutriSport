@@ -1,10 +1,13 @@
+
 package bitacora.service;
 
 import bitacora.model.RegistroBitacora;
+import bitacora.repository.ArchivoBitacora;
 import entrenamiento.model.EntrenamientoRealizado;
 import nutricion.RegistroComida;
 import usuarios.Usuario;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,10 +16,25 @@ public class BitacoraService {
 
     private List<RegistroBitacora> registros;
     private int siguienteId;
+    private ArchivoBitacora archivo;
 
     public BitacoraService() {
-        registros = new ArrayList<>();
+        archivo = new ArchivoBitacora("datos/bitacora.txt");
         siguienteId = 1;
+
+        try {
+            registros = archivo.leerTodos();
+
+            for (RegistroBitacora registro : registros) {
+                if (registro.getIdRegistro() >= siguienteId) {
+                    siguienteId = registro.getIdRegistro() + 1;
+                }
+            }
+
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "No se pudo cargar la bitacora", e);
+        }
     }
 
     public void registrarAlimentacion(Usuario usuario,
@@ -29,7 +47,7 @@ public class BitacoraService {
         }
 
         RegistroBitacora registro = new RegistroBitacora(
-                siguienteId++,
+                siguienteId,
                 usuario.getId(),
                 fecha,
                 RegistroBitacora.ALIMENTACION,
@@ -41,7 +59,7 @@ public class BitacoraService {
                 0
         );
 
-        registros.add(registro);
+        guardarRegistro(registro);
     }
 
     public void registrarEntrenamiento(
@@ -54,7 +72,7 @@ public class BitacoraService {
         }
 
         RegistroBitacora registro = new RegistroBitacora(
-                siguienteId++,
+                siguienteId,
                 entrenamiento.getUsuario().getId(),
                 entrenamiento.getFecha(),
                 RegistroBitacora.ENTRENAMIENTO,
@@ -63,7 +81,19 @@ public class BitacoraService {
                 entrenamiento.calcularVolumenTotal()
         );
 
-        registros.add(registro);
+        guardarRegistro(registro);
+    }
+
+    private void guardarRegistro(RegistroBitacora registro) {
+        try {
+            archivo.guardar(registro);
+            registros.add(registro);
+            siguienteId++;
+
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "No se pudo guardar el registro", e);
+        }
     }
 
     public List<RegistroBitacora> obtenerRegistrosUsuario(
