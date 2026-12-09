@@ -17,12 +17,17 @@ public class RegistroBitacora {
     private double carbohidratos;
     private double grasas;
     private double volumenEntrenamiento;
+    private int idRegistro;
 
-    public RegistroBitacora(int idUsuario, LocalDate fecha,
+    public RegistroBitacora(int idRegistro, int idUsuario, LocalDate fecha,
             String tipo, String descripcion, double calorias,
             double proteinas, double carbohidratos,
             double grasas, double volumenEntrenamiento) {
 
+        if (idRegistro <= 0) {
+            throw new IllegalArgumentException(
+            "El id del registro debe ser mayor a cero");
+}
         if (idUsuario <= 0) {
             throw new IllegalArgumentException(
                     "El id del usuario debe ser mayor a cero");
@@ -46,7 +51,8 @@ public class RegistroBitacora {
         validarCantidad(carbohidratos, "carbohidratos");
         validarCantidad(grasas, "grasas");
         validarCantidad(volumenEntrenamiento, "volumen");
-
+        
+        this.idRegistro = idRegistro;
         this.idUsuario = idUsuario;
         this.fecha = fecha;
         this.tipo = tipo;
@@ -64,6 +70,10 @@ public class RegistroBitacora {
             throw new IllegalArgumentException(
                     "La cantidad de " + campo + " no puede ser negativa");
         }
+    }
+
+    public int getIdRegistro() {
+        return idRegistro;
     }
 
     public int getIdUsuario() {
