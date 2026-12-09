@@ -1,0 +1,12 @@
+# Archivos compilados de Java
+out/
+*.class
+
+# Configuracion del IDE
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+# Datos generados por la aplicacion
+datos/bitacora.txt
