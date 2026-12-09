@@ -59,6 +59,18 @@ public class PruebaBitacora {
 
         BitacoraService servicio = new BitacoraService();
 
+     try {
+    servicio.obtenerRegistrosUsuario(0);
+       } catch (IllegalArgumentException e) {
+    System.out.println("Error controlado: " + e.getMessage());
+      }
+
+      try {
+    servicio.obtenerRegistrosPorFecha(1, null);
+      } catch (IllegalArgumentException e) {
+    System.out.println("Error controlado: " + e.getMessage());
+     }
+
         servicio.registrarAlimentacion(
                 usuario,
                 LocalDate.now(),
